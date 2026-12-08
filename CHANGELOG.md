@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.2] - 2026-12-08
+
+### Fixed
+
+- The rules now tie a lead-in to its pill: it stands directly after the pill it belongs to, and a step that waits on the user's answer is a `[[Decision]]`, not a `**Next:**`. A reply that had been given these rules used `**Left:**` for what it was keeping and `**Next:**` for a step only the user could start.
+- The rules say that a heading or lead label takes its glyph only from the English words in the list, whatever language the reply is in — a translated heading was written, and gained nothing.
+
+[0.5.2]: https://github.com/hongmd/harness-emphasis/compare/v0.5.1...v0.5.2
+
 ## [0.5.1] - 2026-11-22
 
 ### Fixed

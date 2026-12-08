@@ -69,6 +69,13 @@ test("the rules come with the renderer, and only where something draws", async (
 	expect(headless.sections.map(s => s.id)).toEqual(["intro"]);
 });
 
+test("the rules tie a lead-in to its pill and name the label words as English", async ($, on) => {
+	on("prompt.compose", () => ({ sections: [] }));
+	const text = (await $.prompt.compose(compose(["terminal"]))).sections.find(s => s.id === "emphasis:reply_style")?.text ?? "";
+	expect(text).toContain("a step that waits on the user's answer is a [[Decision]], not a **Next:**");
+	expect(text).toContain("write `## Result`, not a translation of it");
+});
+
 test("guidance off keeps the drawing and drops the rules", { options: { guidance: false } }, async ($, on) => {
 	on("prompt.compose", () => ({ sections: [] }));
 	const composed = await $.prompt.compose(compose(["terminal"]));
