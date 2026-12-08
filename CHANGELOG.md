@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.3] - 2026-12-08
+
+### Added
+
+- The plugin has an icon, `.claude-plugin/icon.svg`: a `[✓ ▪]` pill, the shape the plugin draws. The marketplace manifest has a description. `claude plugin validate` passes with no warnings.
+
+### Fixed
+
+- Foreign is now `◯` and Optional `◦`. Foreign had shared `◔` with Partial, and Optional `◈` with Qualify, so two different states read the same. A test now holds every kind-of-work, ownership and context pill to a glyph no other core word uses.
+
+[0.5.3]: https://github.com/hongmd/harness-emphasis/compare/v0.5.2...v0.5.3
+
 ## [0.5.2] - 2026-12-08
 
 ### Fixed

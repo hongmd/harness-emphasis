@@ -58,9 +58,9 @@ const PILL_ICONS: Record<string, string> = {
 	// Kind of work.
 	brainstorm: "◇", investigate: "◎", preview: "⊙", implement: "⊟", qualify: "◈",
 	// Ownership.
-	owned: "●", shared: "◩", foreign: "◔",
+	owned: "●", shared: "◩", foreign: "◯",
 	// Context.
-	inferred: "◌", new: "⊕", changed: "∆", optional: "◈",
+	inferred: "◌", new: "⊕", changed: "∆", optional: "◦",
 };
 
 /** The glyph a pill takes when its word has no entry: one per tone, so an unknown word still reads as a pill. */
@@ -142,11 +142,11 @@ const ACTION_LABEL = new RegExp(`(\\*\\*)(${Object.keys(ACTION_ICONS).join("|")}
 const CODE_SPAN = /(`+[^`]*?`+)/g;
 
 /** Prefix a known label with its glyph, unless the text opens with a glyph already. */
-function withLabelIcon(label: string, action = false): string {
+function withLabelIcon(label: string): string {
 	const word = label.replace(/[:\s]+$/, "").trim().toLowerCase();
 	// A lead label at the start of a line falls back to the action words, so "- **Check** is the log"
 	// keeps the key its two-colon form has.
-	const glyph = !opensWithWord(label) ? undefined : (LABEL_ICONS[word] ?? ACTION_ICONS[word] ?? (action ? ACTION_ICONS[word] : undefined));
+	const glyph = opensWithWord(label) ? (LABEL_ICONS[word] ?? ACTION_ICONS[word]) : undefined;
 	return glyph ? `${glyph} ${label}` : label;
 }
 

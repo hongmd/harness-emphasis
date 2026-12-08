@@ -1,5 +1,6 @@
 {
   "name": "harness-emphasis",
+  "description": "The emphasis plugin: [[Pills]] and known labels in Claude Code replies gain a glyph in the terminal.",
   "owner": { "name": "Hong Tran" },
   "plugins": [{ "name": "emphasis", "source": "./" }]
 }

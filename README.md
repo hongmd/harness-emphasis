@@ -59,13 +59,13 @@ Write `[[Word]]` beside the thing it describes. The word chooses the glyph.
 | `◇` | Kind of work | Brainstorm, Investigate, Preview, Implement, Qualify |
 | `●` | Ownership, owned | Owned |
 | `◩` | Ownership, shared | Shared |
-| `◔` | Ownership, foreign | Foreign |
+| `◯` | Ownership, foreign | Foreign |
 | `◌` | Context, inferred | Inferred |
 | `⊕` | Context, new | New |
 | `∆` | Context, changed | Changed |
-| `◈` | Context, optional | Optional |
+| `◦` | Context, optional | Optional |
 
-Some words carry their own glyph instead: Fixed `⊞`, Observed `◉`, Live `▶`, Recommended `⋆`, Rejected `⊘`, Blocked `■`, Unverified `▲`, In progress `◕`, Partial `◔`, Pending `○`, Todo `□`, Draft `▫`, Skipped `↦`, Stale `↭`. Every glyph is drawn from the arrows, geometric shapes and math operators a monospace font is expected to carry, one cell wide, and none collides with another pill's in its table. The full table is `PILL_ICONS` in `src/emphasis.ts`.
+Some words carry their own glyph instead: Fixed `⊞`, Observed `◉`, Live `▶`, Recommended `⋆`, Rejected `⊘`, Blocked `■`, Unverified `▲`, In progress `◕`, Partial `◔`, Pending `○`, Todo `□`, Draft `▫`, Skipped `↦`, Stale `↭`. Every glyph is drawn from the arrows, geometric shapes and math operators a monospace font is expected to carry, one cell wide, and no kind-of-work, ownership or context pill shares its glyph with another core word. The full table is `PILL_ICONS` in `src/emphasis.ts`.
 
 - **Detail.** A word replies are told to write may be followed by detail: `[[Passed 12/12]]`, `[[Failed: 3 tests]]`, `[[In progress 40%]]`. An accepted spelling only counts as its word when it is the whole label, so `[[down for maintenance]]` is an unknown label in the error tone, not the word "Down".
 - **Synonyms.** Completed, Complete, OK and Finished display as Done. Fail, Failing and Error display as Failed. Pass displays as Passed, Waiting as Pending, and Needs review as Review.

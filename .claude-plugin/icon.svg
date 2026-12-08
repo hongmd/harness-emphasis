@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="emphasis: a [✓ Passed] pill">
+  <rect width="128" height="128" rx="28" fill="#1e1f26"/>
+  <rect x="14" y="40" width="100" height="48" rx="10" fill="#2d2f3a" stroke="#4a4d5e" stroke-width="2"/>
+  <path d="M30 50h-6v28h6M98 50h6v28h-6" fill="none" stroke="#9aa0b4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 64l9 9 17-19" fill="none" stroke="#5fd38d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="58" width="16" height="12" rx="3" fill="#9aa0b4"/>
+</svg>

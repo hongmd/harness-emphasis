@@ -1,6 +1,6 @@
 import { expect, test } from "claude-code/testing";
 
-import { decorate, Emphasizer, pill, splitLabel, toneOf } from "../src/emphasis";
+import { CONTEXT_WORDS, decorate, Emphasizer, pill, splitLabel, toneOf, VOCABULARY } from "../src/emphasis";
 
 test("a known word keeps its tone whatever its case or spacing", () => {
 	expect(toneOf("Failed")).toBe("error");
@@ -89,4 +89,12 @@ test("one message's flushes join a pill split across them", () => {
 	expect(stream.push("Status: [[Done", false)).toBe("");
 	expect(stream.push("]] today\nnext line\n", false)).toBe("Status: `[✓ Done]` today\nnext line\n");
 	expect(stream.push("last [[Failed: 1]]", true)).toBe(`last \`[✗ Failed:${nbsp}1]\``);
+});
+
+test("a kind-of-work, ownership or context pill shares its glyph with no other core word", () => {
+	const glyph = (word: string) => pill(word).slice(2, 3);
+	const all = [...Object.values(VOCABULARY).flatMap((tone) => tone.core), ...CONTEXT_WORDS];
+	for (const word of [...(VOCABULARY.mode?.core ?? []), ...(VOCABULARY.owner?.core ?? []), ...CONTEXT_WORDS]) {
+		expect(all.filter((other) => other !== word && glyph(other) === glyph(word))).toEqual([]);
+	}
 });
